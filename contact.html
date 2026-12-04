@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Decor &amp; Design</title>
+  <meta name="description" content="Contact Decor & Design, Subhalaxmi Complex, Samakhusi Ranibari Road, Kathmandu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <section class="hero" data-title="CONTACT" aria-label="Contact"></section>
+    <div id="brand-bar"></div>
+
+    <section class="section">
+      <div class="container" style="max-width: 1000px">
+        <p class="tagline mb-5">Every great space begins with a story. We'd love to hear yours and help bring it to life.</p>
+        <h2 class="fs-5 fw-normal mb-4">Let's start a conversation.</h2>
+        <div class="row g-4">
+          <div class="col-md-4 d-flex flex-column justify-content-between fw-bold">
+            <address id="contact-address"></address>
+            <p id="contact-links"></p>
+          </div>
+          <div class="col-md-8">
+            <!-- shortcut: no backend yet, submit only validates and shows a message; wire to email/service once decided. -->
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="row g-3">
+                <div class="col-sm-6"><label class="form-label" for="name">Full Name <small class="text-muted">(required)</small></label><input class="form-control" id="name" name="name" autocomplete="name" required></div>
+                <div class="col-sm-6"><label class="form-label" for="phone">Contact Number <small class="text-muted">(required)</small></label><input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9+\-\s]{7,20}" required></div>
+                <div class="col-12"><label class="form-label" for="email">Email <small class="text-muted">(required)</small></label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required></div>
+                <div class="col-12"><label class="form-label" for="address">Address</label><input class="form-control" id="address" name="address" autocomplete="street-address"></div>
+                <div class="col-12"><label class="form-label" for="message">Message <small class="text-muted">(required)</small></label><textarea class="form-control" id="message" name="message" rows="4" required></textarea></div>
+                <div class="col-12"><button class="btn btn-send" type="submit">SEND</button></div>
+                <div class="col-12"><div class="alert alert-success d-none mb-0" id="form-ok" role="status">Thank you! (Demo: the form is not connected yet.)</div></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script>
+    document.getElementById('contact-address').innerHTML = SITE.address.join('<br>');
+    document.getElementById('contact-links').innerHTML = `<a href="mailto:${SITE.email}">${SITE.email}</a><br><a href="${SITE.phoneHref}">${SITE.phone}</a>`;
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      form.classList.add('was-validated');
+      if (!form.checkValidity()) return;
+      document.getElementById('form-ok').classList.remove('d-none');
+      form.reset();
+      form.classList.remove('was-validated');
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
