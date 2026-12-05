@@ -7,7 +7,7 @@ Stack: plain HTML, CSS, JS + Bootstrap 5.3 (CDN). No build step: open `index.htm
 |---|---|
 | `index.html` | Home: photo slideshow (no text), 3 intro columns, interactive Nepal map |
 | `about.html` | About text + GET IN TOUCH link |
-| `projects.html` | Filter (All / Residential / Commercial / Educational / Entertainment / Interior) + grid |
+| `projects.html` | Filter (All / Residential / Commercial / Educational / Cinema / Interior) + grid |
 | `project.html?id=…` | Single project, ateliergram.com style, **no footer** |
 | `services.html` | Our Approach, 4 service cards (click = detail box), How We Work |
 | `contact.html` | Tagline, address, contact form |

@@ -25,7 +25,7 @@ const SITE = {
   heroImages: [PH.house1, PH.modern, PH.facade].map(id => img(id, 1920, 1000)),
 };
 
-const CATEGORIES = ['Residential', 'Commercial', 'Educational', 'Entertainment', 'Interior'];
+const CATEGORIES = ['Residential', 'Commercial', 'Educational', 'Cinema', 'Interior'];
 
 // DEMO DATA: fictional projects so every page and the map have something to show.
 // lat/lon place the blue marker on the Nepal map; district must match a map district name.
@@ -33,11 +33,11 @@ const PROJECTS = [
   { id: 'ranibari-residence', photos: 'wood house1 living living2', name: 'Ranibari Residence', category: 'Residential', location: 'Samakhusi, Kathmandu', district: 'Kathmandu', lat: 27.735, lon: 85.315, client: 'Private', year: 2021, status: 'Completed', program: 'Single family residence', area: '420 m²' },
   { id: 'lakeside-commercial', photos: 'towers towers3 office2 meeting', name: 'Lakeside Commercial Complex', category: 'Commercial', location: 'Lakeside, Pokhara', district: 'Kaski', lat: 28.21, lon: 83.96, client: 'Fewa Developers Pvt. Ltd.', year: 2019, status: 'Completed', program: 'Retail, offices, rooftop café', area: '3 800 m²' },
   { id: 'bharatpur-school', photos: 'campus classroom facade flats2', name: 'Bharatpur Secondary School', category: 'Educational', location: 'Bharatpur, Chitwan', district: 'Chitwan', lat: 27.68, lon: 84.43, client: 'School Management Committee', year: 2018, status: 'Completed', program: 'Classrooms, laboratories, library', area: '2 600 m²' },
-  { id: 'butwal-cineplex', photos: 'cinema towers2 lounge living3', name: 'Butwal Cineplex', category: 'Entertainment', location: 'Butwal, Rupandehi', district: 'Rupandehi', lat: 27.70, lon: 83.45, client: 'Siddhartha Entertainment', year: 2022, status: 'Completed', program: '3 cinema halls, food court', area: '2 100 m²' },
+  { id: 'butwal-cineplex', photos: 'cinema towers2 lounge living3', name: 'Butwal Cineplex', category: 'Cinema', location: 'Butwal, Rupandehi', district: 'Rupandehi', lat: 27.70, lon: 83.45, client: 'Siddhartha Entertainment', year: 2022, status: 'Completed', program: '3 cinema halls, food court', area: '2 100 m²' },
   { id: 'biratnagar-office', photos: 'office office2 meeting studio', name: 'Biratnagar Office Interior', category: 'Interior', location: 'Biratnagar, Morang', district: 'Morang', lat: 26.45, lon: 87.27, client: 'Private company', year: 2023, status: 'Completed', program: 'Open office, meeting rooms', area: '650 m²' },
   { id: 'lalitpur-house', photos: 'pool villa living3 room', name: 'Courtyard House', category: 'Residential', location: 'Sanepa, Lalitpur', district: 'Lalitpur', lat: 27.62, lon: 85.36, client: 'Private', year: 2020, status: 'Completed', program: 'Residence with courtyard', area: '310 m²' },
   { id: 'dhangadhi-mall', photos: 'towers2 flats excavator lounge', name: 'Dhangadhi Shopping Centre', category: 'Commercial', location: 'Dhangadhi, Kailali', district: 'Kailali', lat: 28.70, lon: 80.59, client: 'Far West Traders', year: 2024, status: 'Under construction', program: 'Retail, supermarket, parking', area: '5 200 m²' },
-  { id: 'hetauda-cinema', photos: 'facade cinema minimal room', name: 'Hetauda Cinema Hall', category: 'Entertainment', location: 'Hetauda, Makwanpur', district: 'Makwanpur', lat: 27.43, lon: 85.03, client: 'Private', year: 2017, status: 'Completed', program: 'Single screen cinema, 450 seats', area: '1 400 m²' },
+  { id: 'hetauda-cinema', photos: 'facade cinema minimal room', name: 'Hetauda Cinema Hall', category: 'Cinema', location: 'Hetauda, Makwanpur', district: 'Makwanpur', lat: 27.43, lon: 85.03, client: 'Private', year: 2017, status: 'Completed', program: 'Single screen cinema, 450 seats', area: '1 400 m²' },
   { id: 'nepalgunj-college', photos: 'flats2 campus classroom flats', name: 'Nepalgunj College Block', category: 'Educational', location: 'Nepalgunj, Banke', district: 'Banke', lat: 28.05, lon: 81.62, client: 'Mid-West Education Trust', year: 2016, status: 'Completed', program: 'Lecture halls, administration', area: '3 100 m²' },
 ].map((p, i) => ({
   ...p,
