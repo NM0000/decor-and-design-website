@@ -69,15 +69,44 @@ document.querySelectorAll('[data-contact]').forEach(el => {
 });
 
 const footer = document.getElementById('site-footer');
-if (footer) footer.outerHTML = `<footer class="site-footer"><div class="container"><div class="row g-4 align-items-start">
-  <div class="col-md-3"><a href="index.html" class="footer-logo">${LOGO_WHITE}</a></div>
-  <div class="col-md-5">
-    <h2 class="footer-title">Contact</h2>
-    <address>${SITE.address.join(' ')}<br><a href="${SITE.mapLink}" target="_blank" rel="noopener">Open in Google Maps</a></address>
-    <p><a href="${SITE.phoneHref}">${SITE.phone}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p>
-    ${SOCIAL && `<div class="social">${SOCIAL}</div>`}
+if (footer) footer.outerHTML = `<footer class="site-footer"><div class="container">
+  <div class="row g-4 g-lg-5 align-items-start">
+    <div class="col-lg-3">
+      <a href="index.html" class="footer-logo">${LOGO_WHITE}</a>
+      <p class="footer-about">Architecture, interiors and engineering in Kathmandu since 2004.</p>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+      <h2 class="footer-title">Contact</h2>
+      <address>${SITE.address.join(' ')}<br><a href="${SITE.mapLink}" target="_blank" rel="noopener">Open in Google Maps</a></address>
+      <p><a href="${SITE.phoneHref}">${SITE.phone}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a></p>
+      ${SOCIAL && `<div class="social">${SOCIAL}</div>`}
+    </div>
+    <nav class="col-6 col-lg-3" aria-label="Footer">
+      <h2 class="footer-title">Pages</h2>
+      <ul class="footer-links">${NAV.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul>
+    </nav>
+    <div class="col-6 col-lg-3">
+      <h2 class="footer-title">Services</h2>
+      <ul class="footer-links">${SERVICES.map(([title]) => `<li><a href="services.html">${title.split(' / ').pop().replace('&', '&amp;')}</a></li>`).join('')}</ul>
+    </div>
   </div>
+  <div class="footer-bottom">
+    <p class="copyright">© ${new Date().getFullYear()} Decor &amp; Design. All rights reserved.</p>
   </div>
-  <p class="copyright">© ${new Date().getFullYear()} Decor &amp; Design. All rights reserved.</p>
-  <button class="to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">${icon('arrow-up')}</button>
 </div></footer>`;
+
+// Floating back-to-top button on every page; shows after one screen of scrolling.
+const toTop = document.createElement('button');
+toTop.className = 'to-top';
+toTop.type = 'button';
+toTop.setAttribute('aria-label', 'Back to top');
+toTop.innerHTML = icon('arrow-up');
+toTop.addEventListener('click', () => {
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  document.querySelector('.skip-link')?.focus({ preventScroll: true }); // keyboard users land at the top too
+});
+document.body.appendChild(toTop);
+const syncToTop = () => toTop.classList.toggle('show', scrollY > innerHeight);
+addEventListener('scroll', syncToTop, { passive: true });
+syncToTop();

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/css/style.css?v=3" rel="stylesheet">
+  <link href="assets/css/style.css?v=5" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/img/logo.png">
 </head>
 <body>
@@ -41,15 +41,9 @@
   </div>
   <div id="site-footer"></div>
 
-  <script src="assets/js/data.js?v=3"></script>
-  <script src="assets/js/layout.js?v=3"></script>
+  <script src="assets/js/data.js?v=5"></script>
+  <script src="assets/js/layout.js?v=5"></script>
   <script>
-    const SERVICES = [
-      ['01 / Consultancy', 'Material selection, planning advice, budgeting and coordination.', 'We help you make informed decisions throughout your project, from identifying design and building requirements to selecting materials, understanding costs and coordinating with construction teams.'],
-      ['02 / Architectural & Interior Design', 'Spatial planning, architectural design, interiors and technical drawings.', 'We develop spaces through site analysis, planning, spatial layouts and detailed design. Our work includes furniture layouts, interior finishes, ceiling and lighting plans, electrical and plumbing layouts, and construction drawings.'],
-      ['03 / Project Supervision', 'Site inspections, quality control and construction coordination.', 'We monitor construction progress through scheduled site visits, quality assessments and technical guidance. We also assist with construction coordination and review bills of quantities to help maintain project standards.'],
-      ['04 / Construction', 'Construction planning, execution and project delivery.', 'We provide construction services with attention to technical requirements, workmanship, coordination and project execution across residential, commercial, institutional and other building sectors.'],
-    ];
     document.getElementById('services').innerHTML = SERVICES.map(([title, short], i) => `
       <div class="col-md-6"><button type="button" class="service-card" data-i="${i}" data-bs-toggle="modal" data-bs-target="#serviceModal">
         <img src="${img([PH.plans, PH.drafting, PH.site, PH.builders][i], 900, 675)}" alt="" loading="lazy">

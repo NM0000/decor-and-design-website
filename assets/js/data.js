@@ -31,6 +31,14 @@ const SITE = {
   ].map(([id, alt]) => ({ src: img(id, 1920, 1000), srcset: `${img(id, 900, 1100)} 900w, ${img(id, 1920, 1000)} 1920w`, alt })),
 };
 
+// Services: [title, short line, detail]. Shown on the services page and in the footer.
+const SERVICES = [
+  ['01 / Consultancy', 'Material selection, planning advice, budgeting and coordination.', 'We help you make informed decisions throughout your project, from identifying design and building requirements to selecting materials, understanding costs and coordinating with construction teams.'],
+  ['02 / Architectural & Interior Design', 'Spatial planning, architectural design, interiors and technical drawings.', 'We develop spaces through site analysis, planning, spatial layouts and detailed design. Our work includes furniture layouts, interior finishes, ceiling and lighting plans, electrical and plumbing layouts, and construction drawings.'],
+  ['03 / Project Supervision', 'Site inspections, quality control and construction coordination.', 'We monitor construction progress through scheduled site visits, quality assessments and technical guidance. We also assist with construction coordination and review bills of quantities to help maintain project standards.'],
+  ['04 / Construction', 'Construction planning, execution and project delivery.', 'We provide construction services with attention to technical requirements, workmanship, coordination and project execution across residential, commercial, institutional and other building sectors.'],
+];
+
 // "How we work", shown on the home and services pages.
 const STEPS = [
   ['Understanding the brief', 'We begin by understanding your requirements, project goals, site conditions, budget and expectations.'],

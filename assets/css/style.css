@@ -140,17 +140,25 @@ a { color: inherit; }
 
 /* Footer (white text on brand blue; a lighter blue would fail text contrast) */
 .site-footer { position: relative; background: var(--brand-dark); color: #fff; padding: 3.5rem 0 1.5rem; margin-top: 4rem; }
-.site-footer a { color: #fff; }
+.site-footer a { color: #fff; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer-about { margin: 1rem 0 0; max-width: 24ch; font-size: .9rem; }
+.footer-links { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+.footer-links li + li { margin-top: .45rem; }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.3); }
 .site-footer .logo { width: 132px; height: auto; }
-.footer-title { font-size: 1.1rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; }
+.footer-title { font-size: .95rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1rem; }
 .site-footer address { margin-bottom: .75rem; }
 .site-footer .social { justify-content: flex-start; font-size: 1.3rem; }
 .site-footer .social a { color: #fff; }
-.copyright { font-size: .75rem; margin: 2rem 0 0; }
-.to-top { position: absolute; right: 1.5rem; bottom: 1.5rem; background: none; border: 0; color: #fff; font-size: 1.6rem; }
+.copyright { font-size: .75rem; margin: 0; }
+.to-top { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1030; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid rgba(255,255,255,.7); border-radius: 0; background: var(--brand-dark); color: #fff; font-size: 1.2rem; box-shadow: 0 6px 18px rgba(0,0,0,.18); opacity: 0; visibility: hidden; transform: translateY(.5rem); transition: opacity .25s ease-out, transform .25s ease-out, visibility 0s linear .25s; }
+.to-top.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease-out, transform .25s ease-out; }
+.to-top:hover { background: var(--ink); }
 
 /* Reduced motion: keep every state change, drop the movement. */
 @media (prefers-reduced-motion: reduce) {
   .marker .dot, .project-card img, .service-card img, .district { transition: none; }
   .marker.open .bloom, .map-bubble { animation: none; }
+  .to-top, .to-top.show { transition: none; transform: none; }
 }
