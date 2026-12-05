@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-05T17:54:24.727Z",
+        "reason": "Incumbent brand typeface, documented in DESIGN.md Typography (single-face system); not a new choice this session"
+      }
+    ]
+  }
+}

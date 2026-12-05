@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T18:13:31.297Z",
+  "title": "Design System: Decor & Design",
+  "extensions": {
+    "colorMeta": {
+      "logo-blue": {
+        "role": "primary",
+        "displayName": "Logo Blue",
+        "canonical": "#228cf9",
+        "tonalRamp": [
+          "#0b2c4f",
+          "#11437a",
+          "#1a6fc8",
+          "#228cf9",
+          "#5aaafb",
+          "#8fc5fc",
+          "#c3dffd",
+          "#eaf4fe"
+        ]
+      },
+      "footer-blue": {
+        "role": "primary",
+        "displayName": "Footer Blue",
+        "canonical": "#1a6fc8",
+        "tonalRamp": [
+          "#0a223d",
+          "#10355f",
+          "#154f8f",
+          "#1a6fc8",
+          "#4e91d6",
+          "#84b3e3",
+          "#b9d4f0",
+          "#e6f0fa"
+        ]
+      },
+      "pale-blue": {
+        "role": "primary",
+        "displayName": "Pale Blue",
+        "canonical": "#d4e6fa",
+        "tonalRamp": [
+          "#1a2c40",
+          "#2f4c6b",
+          "#55789e",
+          "#86a8cc",
+          "#aecbe9",
+          "#d4e6fa",
+          "#e6f1fc",
+          "#f5f9fe"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1d1d1b",
+        "tonalRamp": [
+          "#1d1d1b",
+          "#333331",
+          "#4d4d4a",
+          "#6b6b68",
+          "#8e8e8b",
+          "#b4b4b1",
+          "#d9d9d7",
+          "#f2f2f1"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#6b6b6b",
+        "tonalRamp": [
+          "#1f1f1f",
+          "#363636",
+          "#505050",
+          "#6b6b6b",
+          "#8c8c8c",
+          "#b0b0b0",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e4e4e4"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff"
+      },
+      "form-grey": {
+        "role": "neutral",
+        "displayName": "Form Grey",
+        "canonical": "#f7f7f7"
+      },
+      "map-grey": {
+        "role": "neutral",
+        "displayName": "Map Grey",
+        "canonical": "#ececec"
+      },
+      "map-grey-active": {
+        "role": "neutral",
+        "displayName": "Map Grey Active",
+        "canonical": "#d2d2d2"
+      },
+      "black": {
+        "role": "neutral",
+        "displayName": "Black",
+        "canonical": "#000000"
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#444444"
+      },
+      "map-hover": {
+        "role": "neutral",
+        "displayName": "Map Hover",
+        "canonical": "#c4c4c4"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "White text over hero photos."
+      },
+      "headline": {
+        "displayName": "Section Title",
+        "purpose": "Uppercase, centred section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service, step and modal titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text in an 860px measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase nav links."
+      },
+      "filter": {
+        "displayName": "Filter",
+        "purpose": "Project category tabs."
+      }
+    },
+    "shadows": [
+      {
+        "name": "map-sheet",
+        "value": "drop-shadow(0 6px 10px rgba(0,0,0,.08))",
+        "purpose": "The Nepal map only (CSS filter)."
+      },
+      {
+        "name": "floating-bubble",
+        "value": "0 8px 24px rgba(0,0,0,.12)",
+        "purpose": "The map info bubble only."
+      },
+      {
+        "name": "photo-legibility",
+        "value": "0 2px 16px rgba(0,0,0,.35)",
+        "purpose": "Text shadow for white text over photos."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fade",
+        "value": "opacity .3s",
+        "purpose": "Project card photo hover."
+      },
+      {
+        "name": "marker-grow",
+        "value": "transform .35s cubic-bezier(.3,1.6,.5,1)",
+        "purpose": "Map marker dot on open."
+      },
+      {
+        "name": "marker-bloom",
+        "value": "bloom 1.6s ease-out infinite",
+        "purpose": "Pulsing ring around an open map marker."
+      },
+      {
+        "name": "bubble-pop",
+        "value": "pop .2s ease-out",
+        "purpose": "Map bubble appearing."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "576px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "992px",
+        "purpose": "Nav collapses below this."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Send Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid button: square, black, turns Footer Blue on hover.",
+      "html": "<button class=\"ds-btn-send\">SEND</button>",
+      "css": ".ds-btn-send { background: #000; color: #fff; border: 0; border-radius: 0; font: 700 15px/1.6 Inter, system-ui, sans-serif; letter-spacing: .06em; padding: .6rem 1.4rem; cursor: pointer; transition: background .2s; } .ds-btn-send:hover { background: var(--brand-dark, #1a6fc8); } .ds-btn-send:focus-visible { outline: 2px solid var(--brand-dark, #1a6fc8); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Underlined small link, turns Logo Blue on hover.",
+      "html": "<a class=\"ds-link\" href=\"#\">View all projects</a>",
+      "css": ".ds-link { font: 400 .85rem Inter, system-ui, sans-serif; color: var(--ink, #1d1d1b); text-decoration: none; border-bottom: 1px solid currentColor; } .ds-link:hover, .ds-link:focus-visible { color: var(--brand-dark, #1a6fc8); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square field on the Form Grey panel.",
+      "html": "<div class=\"ds-form\"><label class=\"ds-label\" for=\"ds-name\">Name</label><input id=\"ds-name\" class=\"ds-input\" type=\"text\"></div>",
+      "css": ".ds-form { background: #f7f7f7; padding: 1.5rem; font: 400 15px/1.6 Inter, system-ui, sans-serif; color: #1d1d1b; } .ds-label { display: block; margin-bottom: .5rem; } .ds-input { width: 100%; padding: .375rem .75rem; border: 1px solid #dee2e6; border-radius: 0; background: #fff; font: inherit; } .ds-input:focus-visible { outline: 0; border-color: #91c6fc; box-shadow: 0 0 0 .25rem rgba(34,140,249,.25); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "White bar, hairline rule, uppercase tracked links; current page in Logo Blue.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Home</a><a href=\"#\">About</a><a class=\"active\" href=\"#\">Projects</a><a href=\"#\">Services</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; justify-content: flex-end; background: #fff; border-bottom: 1px solid #e4e4e4; padding: .5rem 0; } .ds-nav a { font: 600 .78rem Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; text-decoration: none; padding: .5rem 1rem; } .ds-nav a:hover { color: #1d1d1b; } .ds-nav a.active { color: #1a6fc8; } .ds-nav a:focus-visible { outline: 2px solid #1a6fc8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Tabs",
+      "kind": "chip",
+      "refersTo": "filter-tab",
+      "description": "Light, large category tabs on a hairline; active is Ink with an underline.",
+      "html": "<div class=\"ds-filters\"><button class=\"active\">All</button><button>Residential</button><button>Commercial</button><button>Cinema</button></div>",
+      "css": ".ds-filters { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; border-bottom: 1px solid #e4e4e4; } .ds-filters button { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: .5rem 0; font: 300 1.3rem Inter, system-ui, sans-serif; color: #6b6b6b; cursor: pointer; } .ds-filters button:hover { color: #1d1d1b; } .ds-filters button.active { color: #1d1d1b; border-color: #1d1d1b; } .ds-filters button:focus-visible { outline: 2px solid #1a6fc8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "description": "Unframed photo with a dot-led caption; caption turns Logo Blue on hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-img\"></div><div class=\"ds-caption\">Project name</div></a>",
+      "css": ".ds-card { display: block; width: 260px; text-decoration: none; color: #1d1d1b; } .ds-card-img { aspect-ratio: 3/2; background: #d2d2d2; transition: opacity .3s; } .ds-card:hover .ds-card-img { opacity: .85; } .ds-caption { font: 600 .72rem Inter, system-ui, sans-serif; margin-top: .4rem; } .ds-caption::before { content: '\\25CF'; margin-right: .35rem; font-size: .6rem; vertical-align: middle; } .ds-card:hover .ds-caption, .ds-card:focus-visible .ds-caption { color: #1a6fc8; }"
+    },
+    {
+      "name": "Process Step",
+      "kind": "custom",
+      "description": "Numbered step between hairline rules, number in Logo Blue.",
+      "html": "<ol class=\"ds-steps\"><li><span class=\"num\">01</span><div><h3>Understanding the brief</h3><p>We begin by understanding your requirements.</p></div></li></ol>",
+      "css": ".ds-steps { list-style: none; padding: 0; margin: 0; max-width: 860px; font: 400 15px/1.6 Inter, system-ui, sans-serif; } .ds-steps li { display: grid; grid-template-columns: 4rem 1fr; padding: 1.1rem 0; border-top: 1px solid #e4e4e4; border-bottom: 1px solid #e4e4e4; } .ds-steps .num { color: #1a6fc8; font-weight: 600; } .ds-steps h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .2rem; } .ds-steps p { margin: 0; color: #444444; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Drawing Set",
+    "overview": "The site reads like an architect's drawing set laid out on a table. White paper, thin grey rules, small uppercase labels with generous letter spacing, and a single blue used the way a drafter marks what matters: the current page, a project location, a link. Photographs of built work carry the colour. Everything else stays monochrome and exact.\n\nDensity is calm. Sections breathe on a 5rem rhythm, and paragraphs keep a readable measure of about 75 characters. There is one typeface, Inter, in weights 300 to 700. Hierarchy comes from case, tracking and weight rather than size jumps. Surfaces are flat and corners square, as on paper.\n\nThe client's style rules are binding on this system: no purple gradients, no pill-shaped buttons, no emoji icons (including Unicode arrows that render as emoji), no cursor animation, no showy scroll animation, and nothing that looks AI-made.",
+    "keyCharacteristics": [
+      "White paper, 1px hairline rules, square corners.",
+      "One accent, Logo Blue, used as a marker and never as a fill for large areas (the footer uses the darker Footer Blue).",
+      "Uppercase, letter-spaced Inter for labels and section titles.",
+      "Built work is the colour. Photos fill full width with no frames.",
+      "Motion is small and functional: fades, a marker pulse on the map, a short pop for the map bubble."
+    ],
+    "rules": [
+      {
+        "name": "The Blue Text Rule",
+        "body": "Blue text is always Footer Blue; Logo Blue is for dots and edges only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Site Marker Rule",
+        "body": "Blue marks; it does not fill. It appears on text, dots, rules and icons, never as the background of a section, card or button at rest.",
+        "section": "colors"
+      },
+      {
+        "name": "The Photos Carry Colour Rule",
+        "body": "Apart from the blue, the interface stays monochrome. Colour on the page comes from photographs of built work.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tracking Not Size Rule",
+        "body": "Raise hierarchy with uppercase and letter spacing before reaching for a bigger size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Italic Rule",
+        "body": "Italic is for asides only: project descriptions and the contact tagline. Never for emphasis inside running text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "A paragraph never runs wider than about 75 characters (58ch in Inter).",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper Rule",
+        "body": "Surfaces lie flat. A shadow is allowed only when something genuinely overlaps something else.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Corners are square. No rounded buttons, no pills, no rounded cards.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep corners square (0px) on every new button, card, field and panel.",
+      "Do use Logo Blue only for dots and edges, and Footer Blue for any blue text.",
+      "Do separate content with 1px Hairline rules rather than boxes or shadows.",
+      "Do set labels and section titles in uppercase Inter with wide letter spacing (0.08em to 0.14em).",
+      "Do keep paragraphs within 58ch (about 75 characters) and left-aligned.",
+      "Do let photographs of real built work supply the colour.",
+      "Do draw icons with the inline SVG set in layout.js (icon(name), Bootstrap Icons paths). No icon fonts, no Unicode arrows.",
+      "Do give every motion a prefers-reduced-motion version that keeps the state change and drops the movement."
+    ],
+    "donts": [
+      "Don't use purple gradients, pill-shaped buttons, emoji icons or Unicode arrows that render as emoji.",
+      "Don't add cursor animations or showy scroll animations. Motion stays small and functional.",
+      "Don't put white text on Logo Blue; use Footer Blue when blue must sit behind text.",
+      "Don't add shadows to flat surfaces. Shadows are for things that overlap.",
+      "Don't add rounded corners anywhere.",
+      "Don't add a second typeface or a second accent colour."
+    ]
+  }
+}

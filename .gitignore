@@ -1,0 +1,4 @@
+# Notes and design docs stay local
+*.md
+.playwright-mcp/
+.impeccable/hook.cache.json

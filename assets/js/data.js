@@ -21,9 +21,24 @@ const SITE = {
   address: ['Subhalaxmi Complex,', 'Samakhusi Ranibari Road,', 'Kathmandu'],
   facebook: '#', // TODO: real Facebook URL
   instagram: '#', // TODO: real Instagram URL
-  mapEmbed: 'https://www.google.com/maps?q=Samakhusi+Ranibari+Road,+Kathmandu&output=embed',
-  heroImages: [PH.house1, PH.modern, PH.facade].map(id => img(id, 1920, 1000)),
+  mapEmbed: 'https://www.google.com/maps?q=Subhalaxmi+Complex,+Samakhusi+Ranibari+Road,+Kathmandu&output=embed', // contact page only
+  mapLink: 'https://www.google.com/maps/search/?api=1&query=Subhalaxmi+Complex,+Samakhusi+Ranibari+Road,+Kathmandu',
+  // alt: describe what the real photo shows (project name and place) once real photos arrive.
+  heroImages: [
+    [PH.house1, 'House with a lawn and large windows (placeholder photo)'],
+    [PH.modern, 'Modern house at dusk (placeholder photo)'],
+    [PH.facade, 'Building facade (placeholder photo)'],
+  ].map(([id, alt]) => ({ src: img(id, 1920, 1000), srcset: `${img(id, 900, 1100)} 900w, ${img(id, 1920, 1000)} 1920w`, alt })),
 };
+
+// "How we work", shown on the home and services pages.
+const STEPS = [
+  ['Understanding the brief', 'We begin by understanding your requirements, project goals, site conditions, budget and expectations.'],
+  ['Planning &amp; Concept Development', 'We explore design possibilities, develop initial concepts and establish the spatial and technical direction of the project.'],
+  ['Design &amp; Documentation', 'We refine the selected design and prepare the necessary architectural, interior and engineering drawings and specifications.'],
+  ['Coordination &amp; Execution', 'We coordinate with relevant professionals, contractors and construction teams to support the implementation of the design.'],
+  ['Supervision &amp; Quality Review', 'Through scheduled site visits and technical reviews, we monitor work quality and progress in accordance with the agreed scope of services.'],
+];
 
 const CATEGORIES = ['Residential', 'Commercial', 'Educational', 'Cinema', 'Interior'];
 
@@ -42,7 +57,9 @@ const PROJECTS = [
 ].map((p, i) => ({
   ...p,
   cover: img(PH[p.photos.split(' ')[0]], 900, i % 3 === 1 ? 1200 : 650),
-  images: p.photos.split(' ').map(k => img(PH[k], 1400, 930)),
+  coverSrcset: `${img(PH[p.photos.split(' ')[0]], 450, i % 3 === 1 ? 600 : 325)} 450w, ${img(PH[p.photos.split(' ')[0]], 900, i % 3 === 1 ? 1200 : 650)} 900w`,
+  coverH: i % 3 === 1 ? 1200 : 650,
+  images: p.photos.split(' ').map(k => ({ src: img(PH[k], 1400, 930), srcset: `${img(PH[k], 700, 465)} 700w, ${img(PH[k], 1400, 930)} 1400w` })),
   description: [
     `${p.name} responds to its site in ${p.location} with a clear, functional plan shaped around the people who use it every day. Natural light, cross ventilation and durable local materials guided the design from the first sketches.`,
     'The project brought architecture, interiors and engineering together from concept to construction supervision, balancing design quality, budget and technical precision.',

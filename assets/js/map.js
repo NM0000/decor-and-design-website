@@ -1,4 +1,4 @@
-// Interactive Nepal map: grey districts, names only where we have projects, blue markers with info bubble.
+// Interactive Nepal map: grey districts, names only where we have projects, blue markers that link to each project.
 (function () {
   const box = document.getElementById('nepal-map');
   if (!box) return;
@@ -12,12 +12,18 @@
   const labels = [...active].map(name => {
     const p = PROJECTS.find(p => p.district === name);
     const [x, y] = xy(p.lon, p.lat);
-    return `<text x="${x + 15}" y="${y + 5}" class="district-label">${name}</text>`;
+    return `<text x="${x + 15}" y="${y + 5}" class="district-label" aria-hidden="true">${name}</text>`;
   }).join('');
-  box.innerHTML = `<svg viewBox="-10 -10 ${M.w + 20} ${M.h + 20}" role="img" aria-label="Map of Nepal showing project locations">
-    <g class="districts">${districts}</g><g>${labels}</g><g class="markers"></g></svg>
-    <div class="map-bubble" role="status" aria-live="polite" hidden></div>`;
+  const href = p => `project.html?id=${encodeURIComponent(p.id)}`;
+  // The list is the small-screen (and screen reader) way in; markers are tiny on phones.
+  box.innerHTML = `<svg viewBox="-10 -10 ${M.w + 20} ${M.h + 20}" role="group" aria-label="Map of Nepal showing project locations">
+    <g class="districts" aria-hidden="true">${districts}</g><g>${labels}</g><g class="markers"></g></svg>
+    <div class="map-bubble" aria-hidden="true" hidden></div>
+    <ul class="map-list d-lg-none">${PROJECTS.map(p => `<li><a href="${href(p)}"><strong>${p.name}</strong><span>${p.location}<br>${p.category}</span></a></li>`).join('')}</ul>`;
+  const facts = document.getElementById('map-facts');
+  if (facts) facts.textContent = `${PROJECTS.length} project${PROJECTS.length === 1 ? '' : 's'} in ${active.size} district${active.size === 1 ? '' : 's'}`;
 
+  const svg = box.querySelector('svg');
   const markers = box.querySelector('.markers');
   const bubble = box.querySelector('.map-bubble');
   let openDot = null;
@@ -26,34 +32,43 @@
     if (openDot && openDot !== dot) openDot.classList.remove('open');
     openDot = dot;
     dot.classList.add('open');
-    bubble.innerHTML = `<strong>${p.name}</strong><span>${p.location}</span><span>District: ${p.district}</span>`;
+    bubble.innerHTML = `<strong>${p.name}</strong><span>${p.location}</span><span>${p.category}</span>`;
     bubble.hidden = false;
-    const r = dot.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const r = dot.querySelector('.dot').getBoundingClientRect(), b = box.getBoundingClientRect();
     bubble.style.left = `${r.left - b.left + r.width / 2}px`;
     bubble.style.top = `${r.top - b.top}px`;
   };
-  const hide = dot => {
-    dot.classList.remove('open');
-    if (openDot === dot) { openDot = null; bubble.hidden = true; }
+  const hide = () => {
+    if (!openDot) return;
+    openDot.classList.remove('open');
+    openDot = null;
+    bubble.hidden = true;
   };
 
-  PROJECTS.forEach(p => {
-    const [x, y] = xy(p.lon, p.lat);
-    const g = document.createElementNS(ns, 'g');
-    g.setAttribute('class', 'marker');
-    g.setAttribute('transform', `translate(${x} ${y})`);
-    g.setAttribute('tabindex', '0');
-    g.setAttribute('role', 'button');
-    g.setAttribute('aria-label', `${p.name}, ${p.location}, ${p.district} district`);
-    g.innerHTML = '<circle class="bloom" r="9"/><circle class="dot" r="9"/>';
-    g.addEventListener('pointerenter', () => show(g, p));
-    g.addEventListener('pointerleave', e => e.pointerType === 'mouse' && hide(g));
-    g.addEventListener('focus', () => show(g, p));
-    g.addEventListener('blur', () => hide(g));
-    g.addEventListener('click', e => { e.stopPropagation(); show(g, p); });
-    markers.appendChild(g);
+  const pts = PROJECTS.map(p => xy(p.lon, p.lat));
+  // Half the distance to the nearest other marker, so enlarged tap areas never overlap.
+  const room = pts.map(([x, y], i) => Math.min(...pts.filter((_, j) => j !== i).map(([a, b]) => Math.hypot(a - x, b - y))) / 2);
+  const hits = PROJECTS.map((p, i) => {
+    const [x, y] = pts[i];
+    const a = document.createElementNS(ns, 'a');
+    a.setAttribute('class', 'marker');
+    a.setAttribute('href', href(p));
+    a.setAttribute('transform', `translate(${x} ${y})`);
+    a.setAttribute('aria-label', `${p.name}, ${p.location}, ${p.category}`);
+    a.innerHTML = '<circle class="hit" r="9"/><circle class="bloom" r="9"/><circle class="dot" r="9"/><circle class="ring" r="15"/>';
+    a.addEventListener('pointerenter', e => e.pointerType === 'mouse' && show(a, p));
+    a.addEventListener('pointerleave', e => e.pointerType === 'mouse' && hide());
+    a.addEventListener('focus', () => show(a, p));
+    a.addEventListener('blur', hide);
+    markers.appendChild(a);
+    return a.querySelector('.hit');
   });
-  // Touch: tapping elsewhere closes the bubble.
-  document.addEventListener('click', () => openDot && hide(openDot));
-  window.addEventListener('resize', () => openDot && hide(openDot));
+  // Tap targets: aim for 44px on screen, in SVG units, capped by the room around each marker.
+  const sizeHits = () => {
+    const unitsPerPx = (M.w + 20) / (svg.getBoundingClientRect().width || 1);
+    hits.forEach((c, i) => c.setAttribute('r', Math.max(9, Math.min(22 * unitsPerPx, room[i]))));
+  };
+  sizeHits();
+  window.addEventListener('resize', () => { hide(); sizeHits(); });
+  document.addEventListener('keydown', e => e.key === 'Escape' && hide());
 })();
