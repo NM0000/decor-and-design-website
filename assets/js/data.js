@@ -19,8 +19,13 @@ const SITE = {
   phoneHref: 'tel:+97715320473',
   email: 'info@decorndesign.com.np',
   address: ['Subhalaxmi Complex,', 'Samakhusi Ranibari Road,', 'Kathmandu'],
-  facebook: '#', // TODO: real Facebook URL
-  instagram: '#', // TODO: real Instagram URL
+  // DEMO: '#' links. Replace each with the real profile URL before launch, or delete the line to hide that icon.
+  social: [
+    ['Facebook', '#'],
+    ['Instagram', '#'],
+    ['LinkedIn', '#'],
+    ['WhatsApp', '#'], // real link format: https://wa.me/97798XXXXXXXX
+  ],
   mapEmbed: 'https://www.google.com/maps?q=Subhalaxmi+Complex,+Samakhusi+Ranibari+Road,+Kathmandu&output=embed', // contact page only
   mapLink: 'https://www.google.com/maps/search/?api=1&query=Subhalaxmi+Complex,+Samakhusi+Ranibari+Road,+Kathmandu',
   // alt: describe what the real photo shows (project name and place) once real photos arrive.
